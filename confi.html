@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo & Configurações</title>
+    <link rel="stylesheet" href="confi.css">
+</head>
+<body>
+
+    <div class="settings-container">
+        
+        <header class="settings-header">
+            <h1>PAINEL DE CONFIGURAÇÕES</h1>
+            <p class="header-desc">Gerencie suas preferências de privacidade, segurança e consulte o suporte oficial.</p>
+        </header>
+
+        <section class="settings-card">
+            <h2 class="section-title">Preferências do Sistema</h2>
+            
+            <div class="settings-list">
+                
+                <div class="settings-row">
+                    <div class="row-info">
+                        <span class="row-icon">🔔</span>
+                        <div class="row-text">
+                            <h3>Notificações Push</h3>
+                            <p>Receba alertas em tempo real sobre novos artefatos descobertos próximos a você.</p>
+                        </div>
+                    </div>
+                    <div class="row-action">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-notifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <div class="row-info">
+                        <span class="row-icon">📍</span>
+                        <div class="row-text">
+                            <h3>Privacidade de Localização Real</h3>
+                            <p>Ofusca suas coordenadas exatas em raios de 100m para outros competidores.</p>
+                        </div>
+                    </div>
+                    <div class="row-action">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-location">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <div class="row-info">
+                        <span class="row-icon">👤</span>
+                        <div class="row-text">
+                            <h3>Perfil Público</h3>
+                            <p>Permite que outros exploradores vejam sua vitrine de conquistas e badges.</p>
+                        </div>
+                    </div>
+                    <div class="row-action">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="toggle-profile" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="account-management">
+                <h3 class="subsection-title">Segurança e Conta</h3>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="triggerAccountAction('alterarSenha')">ALTERAR SENHA</button>
+                    <button class="btn btn-danger" onclick="triggerAccountAction('excluirConta')">EXCLUIR CONTA</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-card">
+            <h2 class="section-title">Suporte & FAQ</h2>
+            <p class="section-subtitle">Precisa de ajuda com as mecânicas de campo? Leia as instruções abaixo:</p>
+            
+            <div class="accordion-group">
+                
+                <div class="accordion-item">
+                    <button class="accordion-trigger">
+                        <span>Como funcionam as Zonas de Caça?</span>
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-padding">
+                            <p>As Zonas de Caça são perímetros geográficos delimitados por coordenadas históricas ou culturais reais. Ao entrar em uma zona ativa, o seu radar passará a funcionar de maneira mais intensa, indicando que há pistas físicas ou digitais escondidas nas proximidades. Certifique-se de manter sua localização ativada para validar as descobertas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger">
+                        <span>Quais são as Regras de uso dos objetos?</span>
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-padding">
+                            <p>Objetos consumíveis como as <strong>Chaves de Cripta</strong> e o <strong>Radar Quântico</strong> possuem cargas limitadas. Uma vez que você decide utilizá-los para destravar um baú ou varrer uma área, o consumo é permanente. Itens resgatados em marketplaces de parceiros possuem regras adicionais de expiração detalhadas no próprio voucher.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger">
+                        <span>Como posso reportar uma pista com problemas?</span>
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-padding">
+                            <p>Se você chegar a um local indicado e notar que o acesso físico é perigoso, restrito ou que a relíquia digital não pôde ser ativada, use a opção "Reportar Anomalia" disponível na interface do mapa de campo para notificar imediatamente os administradores de rede.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="settings-footer">
+            <div class="footer-links">
+                <a href="#termos" onclick="alert('Exibindo Termos de Uso...')">Termos de Uso</a>
+                <span class="divider">•</span>
+                <a href="#privacidade" onclick="alert('Exibindo Políticas de Privacidade...')">Políticas de Privacidade</a>
+            </div>
+            <p class="app-version">Versão do Sistema: stog-core-v2.6.1-build</p>
+        </footer>
+
+    </div>
+<script src="confi.js"></script>
+</body>
+</html>

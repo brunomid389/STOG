@@ -1,0 +1,442 @@
+/* --- Root Core Design --- */
+:root {
+    --bg-app: #0b0f17;
+    --bg-card: #121824;
+    --bg-input: #1a2234;
+    
+    --border-color: #1e293b;
+    --accent-primary: #ff0055; /* Rosa Neon Competitivo */
+    --accent-secondary: #00ffcc; /* Verde Ciano */
+    
+    --text-main: #f8fafc;
+    --text-muted: #64748b;
+    
+    /* Cores de Pódio */
+    --rank-1: #ffd700;
+    --rank-2: #c0c0c0;
+    --rank-3: #cd7f32;
+    
+    --radius-lg: 16px;
+    --radius-md: 8px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Resets e Layout Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    padding: 1.5rem;
+    min-height: 100vh;
+}
+
+/* Dashboard Grid Responsivo Sem Quebras */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr 340px;
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+}
+
+/* Elementos Globais Reutilizáveis */
+.avatar-lg, .avatar-md, .avatar-sm {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+.avatar-lg { width: 90px; height: 90px; }
+.avatar-md { width: 44px; height: 44px; }
+.avatar-sm { width: 32px; height: 32px; }
+
+.section-title {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* --- COMPONENTE 1: ESQUERDA (PERFIL E VITRINE) --- */
+.profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.avatar-container {
+    position: relative;
+}
+
+.avatar-container.online::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--accent-secondary);
+    border: 3px solid var(--bg-card);
+    border-radius: 50%;
+}
+
+.profile-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.user-title {
+    font-size: 0.8rem;
+    color: var(--accent-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: space-around;
+    background: var(--bg-input);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Vitrine de Tesouros */
+.showcase-section h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    text-align: left;
+}
+
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.showcase-mini-card {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: var(--transition);
+    cursor: help;
+}
+
+.showcase-mini-card:hover {
+    border-color: var(--accent-secondary);
+    transform: translateY(-2px);
+}
+
+.showcase-icon { font-size: 1.4rem; }
+.showcase-name { font-size: 0.65rem; color: var(--text-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+
+/* --- ÁRVORE DE BADGES / CONQUISTAS --- */
+.achievements-card h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.badge-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: relative;
+    padding-left: 1rem;
+}
+
+/* Linha conectiva vertical */
+.badge-timeline::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.timeline-node {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.node-marker {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.timeline-node.active .node-marker {
+    background: var(--accent-secondary);
+    color: var(--bg-app);
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.timeline-node.locked {
+    opacity: 0.35;
+    filter: grayscale(1);
+}
+
+.timeline-node.locked .node-marker {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+.node-content h4 { font-size: 0.85rem; font-weight: 600; }
+.node-content p { font-size: 0.75rem; color: var(--text-muted); }
+
+/* --- COMPONENTE 2: CENTRO (MURAL / FEED) --- */
+.feed-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.feed-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.feed-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.feed-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.author-info strong { font-size: 0.95rem; display: block; }
+.author-info span { font-size: 0.75rem; color: var(--text-muted); }
+
+.feed-caption {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.location-tag {
+    color: var(--accent-secondary);
+    font-weight: 500;
+}
+
+.feed-media {
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    max-height: 280px;
+}
+
+.feed-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feed-actions {
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.5rem;
+}
+
+.btn-like {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.btn-like:hover {
+    background: rgba(255, 0, 85, 0.1);
+    color: var(--accent-primary);
+}
+
+.btn-like.liked {
+    color: var(--accent-primary);
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* --- COMPONENTE 3: DIREITA (LEADERBOARDS) --- */
+.leaderboard-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.leaderboard-card {
+    padding: 1rem 0; /* Ajustado para as tabelas sangrarem corretamente */
+}
+
+.leaderboard-header-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 1rem;
+    gap: 1rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.75rem 0.25rem;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+}
+
+.tab-btn:hover { color: var(--text-main); }
+
+.tab-btn.active {
+    color: var(--accent-primary);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent-primary);
+}
+
+/* Controle de visibilidade das Abas */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Estrutura de Tabelas de Rank */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+.leaderboard-table th {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 0.75rem 1rem;
+}
+
+.leaderboard-table td {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.4);
+}
+
+.rank-col { width: 50px; font-weight: 700; text-align: center; }
+.points-col { text-align: right; font-weight: 700; color: var(--accent-secondary); }
+
+.user-col {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Estilização Destacada do Top 3 */
+.top-three.rank-1 .medal-icon { font-size: 1.25rem; }
+.top-three.rank-1 { background: rgba(255, 215, 0, 0.03); }
+.top-three.rank-1 .points-col { color: var(--rank-1); }
+
+.top-three.rank-2 { background: rgba(192, 192, 192, 0.02); }
+.top-three.rank-2 .points-col { color: var(--rank-2); }
+
+.top-three.rank-3 { background: rgba(205, 127, 50, 0.01); }
+.top-three.rank-3 .points-col { color: var(--rank-3); }
+
+/* --- RESPONSIVIDADE (MOBILE-FIRST ADAPTATION) --- */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .leaderboard-area {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem; }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-sidebar, .feed-area, .leaderboard-area {
+        grid-column: span 1;
+    }
+}

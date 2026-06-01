@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STOG - Exploração</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="main.css">
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+<body>
+
+<!-- MAPA -->
+
+<div class="map-screen">
+
+    <div id="map"></div>
+
+    <!-- HUD SUPERIOR -->
+
+    <header class="top-hud glass">
+
+        <div class="player-info">
+            <span>Nv.12</span>
+        </div>
+
+        <div class="xp-container">
+            <div class="xp-bar">
+                <div class="xp-fill"></div>
+            </div>
+        </div>
+
+        <div class="coins">
+            <i class="fa-solid fa-coins"></i>
+            1.240
+        </div>
+
+    </header>
+
+    <!-- ZONAS -->
+
+    <div class="zone-marker zone-1">
+        Zona Histórica
+    </div>
+
+    <div class="zone-marker zone-2">
+        Zona Portuária
+    </div>
+
+    <!-- TESOURO -->
+
+    <button id="detectTreasure" class="treasure-node">
+        <i class="fa-solid fa-location-dot"></i>
+    </button>
+
+    <!-- HUD INFERIOR -->
+
+    <footer class="bottom-hud">
+
+        <div class="nearby glass">
+            3 Zonas
+        </div>
+
+        <button class="inventory-btn">
+            <i class="fa-solid fa-box-open"></i>
+        </button>
+
+        <div class="nearby glass">
+            1 Tesouro
+        </div>
+
+    </footer>
+
+</div>
+
+<!-- RADAR -->
+
+<div class="overlay hidden" id="radarModal">
+
+    <div class="radar-card glass">
+
+        <h2>Sinal Detectado</h2>
+
+        <div class="radar">
+
+            <div class="pulse"></div>
+            <div class="pulse pulse-2"></div>
+            <div class="center-dot"></div>
+
+        </div>
+
+        <p>
+            "Onde o passado toca a água,
+            a chave aguarda."
+        </p>
+
+        <button id="openPuzzle">
+            Investigar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PUZZLE -->
+
+<div class="overlay hidden" id="puzzleModal">
+
+    <div class="puzzle-card glass">
+
+        <h2>Descriptografar Código</h2>
+
+        <p>Código encontrado: <strong>ST_G</strong></p>
+
+        <input
+            id="answer"
+            placeholder="Digite a resposta"
+        >
+
+        <button id="solvePuzzle">
+            Validar Código
+        </button>
+
+        <div class="scanner">
+
+            <div class="scanner-line"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TESOURO -->
+
+<div class="overlay hidden" id="treasureModal">
+
+    <div class="treasure-card">
+
+        <div class="gold-glow"></div>
+
+        <h2>TESOURO ENCONTRADO</h2>
+
+        <div class="rarity">
+            LENDÁRIO
+        </div>
+
+        <div class="artifact">
+
+            <i class="fa-solid fa-gem"></i>
+
+        </div>
+
+        <p>Serial #TR-78491-XP</p>
+
+        <div class="actions">
+
+            <button>
+                Equipar Skin
+            </button>
+
+            <button>
+                Ver História
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="overlay hidden" id="inventoryModal">
+
+  <div class="inventory-panel glass">
+
+    <div class="inventory-header">
+
+      <h2>Inventário</h2>
+
+      <button id="closeInventory">
+        ✕
+      </button>
+
+    </div>
+
+    <div class="inventory-tabs">
+
+      <button class="tab active">
+        Tesouros
+      </button>
+
+      <button class="tab">
+        Ferramentas
+      </button>
+
+      <button class="tab">
+        Skins
+      </button>
+
+    </div>
+
+    <div class="inventory-grid">
+
+      <div class="item-card rare">
+        <i class="fa-solid fa-gem"></i>
+        <span>Relíquia Antiga</span>
+      </div>
+
+      <div class="item-card common">
+        <i class="fa-solid fa-key"></i>
+        <span>Chave de Bronze</span>
+      </div>
+
+      <div class="item-card legendary">
+        <i class="fa-solid fa-crown"></i>
+        <span>Coroa Perdida</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script src="main.js"></script>
+</body>
+</html>

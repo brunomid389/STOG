@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social & Competição | Dashboard Hub</title>
+    <link rel="stylesheet" href="soc.css">
+</head>
+<body>
+
+    <div class="dashboard-grid">
+        
+        <aside class="profile-sidebar">
+            <div class="card profile-card">
+                <div class="profile-header">
+                    <div class="avatar-container online">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Sua Foto de Perfil" class="avatar-lg">
+                    </div>
+                    <h2>Beatriz "CyberHunter"</h2>
+                    <span class="user-title">Exploradora Veterana</span>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <span class="stat-value">142</span>
+                        <span class="stat-label">Total KM</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">37</span>
+                        <span class="stat-label">Tesouros</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">Conquistas</span>
+                    </div>
+                </div>
+
+                <div class="showcase-section">
+                    <h3>Vitrine de Tesouros Favoritos</h3>
+                    <div class="showcase-grid">
+                        <div class="showcase-mini-card" title="Astrolábio de Bronze">
+                            <span class="showcase-icon">🧭</span>
+                            <span class="showcase-name">Astrolábio</span>
+                        </div>
+                        <div class="showcase-mini-card" title="Moeda Antiga de Ouro">
+                            <span class="showcase-icon">🪙</span>
+                            <span class="showcase-name">Moeda Séc. XIV</span>
+                        </div>
+                        <div class="showcase-mini-card" title="Fragmento de Quartzo">
+                            <span class="showcase-icon">🔮</span>
+                            <span class="showcase-name">Quartzo Cósmico</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card achievements-card">
+                <h3>Árvore de Conquistas</h3>
+                <div class="badge-timeline">
+                    
+                    <div class="timeline-node active">
+                        <div class="node-marker">✓</div>
+                        <div class="node-content">
+                            <h4>Primeiro Tesouro</h4>
+                            <p>Sua jornada começou.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node active">
+                        <div class="node-marker">✓</div>
+                        <div class="node-content">
+                            <h4>Explorador Local</h4>
+                            <p>Completou 50km rodados.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node locked">
+                        <div class="node-marker">🔒</div>
+                        <div class="node-content">
+                            <h4>Marco de 10 Tesouros</h4>
+                            <p>Encontre 10 relíquias lendárias.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node locked">
+                        <div class="node-marker">🔒</div>
+                        <div class="node-content">
+                            <h4>Mestre da Geografia</h4>
+                            <p>Descubra todas as cavernas da região.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </aside>
+
+        <section class="feed-area">
+            <h2 class="section-title">Atividade da Comunidade</h2>
+            <div class="feed-container">
+                
+                <div class="card feed-card">
+                    <div class="feed-author">
+                        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=80&q=80" alt="Avatar" class="avatar-md">
+                        <div class="author-info">
+                            <strong>Lucas Silva</strong>
+                            <span>há 12 minutos</span>
+                        </div>
+                    </div>
+                    <p class="feed-caption">Encontrou o <strong>Astrolábio Colonial</strong> em <span class="location-tag">📍 Ruínas de São Miguel</span></p>
+                    <div class="feed-media">
+                        <img src="https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&w=600&q=80" alt="Foto da Expedição">
+                    </div>
+                    <div class="feed-actions">
+                        <button class="btn-like" onclick="toggleLike(this)">
+                            <span class="like-icon">❤️</span> <span class="like-count">24</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card feed-card">
+                    <div class="feed-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Avatar" class="avatar-md">
+                        <div class="author-info">
+                            <strong>Mariana Costa</strong>
+                            <span>há 2 horas</span>
+                        </div>
+                    </div>
+                    <p class="feed-caption">Desbravou a trilha completa e registrou a <style>Geomorfologia local</style> em <span class="location-tag">📍 Vale dos Ecos</span></p>
+                    <div class="feed-media">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Foto da Expedição">
+                    </div>
+                    <div class="feed-actions">
+                        <button class="btn-like" onclick="toggleLike(this)">
+                            <span class="like-icon">❤️</span> <span class="like-count">42</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="leaderboard-area">
+            <div class="card leaderboard-card">
+                <div class="leaderboard-header-tabs">
+                    <button class="tab-btn active" data-tab="liga-geral">LIGA GERAL</button>
+                    <button class="tab-btn" data-tab="liga-demo">LIGA DEMOGRÁFICA</button>
+                </div>
+
+                <div id="liga-geral" class="tab-content active">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Explorador</th>
+                                <th>Pontos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="top-three rank-1">
+                                <td class="rank-col"><span class="medal-icon">👑</span></td>
+                                <td class="user-col">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=50&q=80" alt="Avatar" class="avatar-sm">
+                                    <strong>Rodrigo M.</strong>
+                                </td>
+                                <td class="points-col">15,400</td>
+                            </tr>
+                            <tr class="top-three rank-2">
+                                <td class="rank-col"><span class="medal-icon">🥈</span></td>
+                                <td class="user-col">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=50&q=80" alt="Avatar" class="avatar-sm">
+                                    <strong>Aline Souza</strong>
+                                </td>
+                                <td class="points-col">14,250</td>
+                            </tr>
+                            <tr class="top-three rank-3">
+                                <td class="rank-col"><span class="medal-icon">🥉</span></td>
+                                <td class="user-col">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=50&q=80" alt="Avatar" class="avatar-sm">
+                                    <strong>Thiago N.</strong>
+                                </td>
+                                <td class="points-col">12,900</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">4º</td>
+                                <td class="user-col">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=50&q=80" alt="Avatar" class="avatar-sm">
+                                    <strong>Você (CyberHunter)</strong>
+                                </td>
+                                <td class="points-col">11,850</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">5º</td>
+                                <td class="user-col">
+                                    <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=50&q=80" alt="Avatar" class="avatar-sm">
+                                    <strong>Felipe Dias</strong>
+                                </td>
+                                <td class="points-col">10,200</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="liga-demo" class="tab-content">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Pos</th>
+                                <th>Região / Estado</th>
+                                <th>Pontos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="top-three rank-1">
+                                <td class="rank-col"><span class="medal-icon">🥇</span></td>
+                                <td class="user-col">🧭 <strong>Sudeste Hub</strong></td>
+                                <td class="points-col">89,400</td>
+                            </tr>
+                            <tr class="top-three rank-2">
+                                <td class="rank-col"><span class="medal-icon">🥈</span></td>
+                                <td class="user-col">🌲 <strong>Sul Trackers</strong></td>
+                                <td class="points-col">74,250</td>
+                            </tr>
+                            <tr class="top-three rank-3">
+                                <td class="rank-col"><span class="medal-icon">🥉</span></td>
+                                <td class="user-col">☀️ <strong>Nordeste Raiders</strong></td>
+                                <td class="points-col">62,100</td>
+                            </tr>
+                            <tr>
+                                <td class="rank-col">4º</td>
+                                <td class="user-col">🏜️ <strong>Centro-Oeste</strong></td>
+                                <td class="points-col">45,850</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script src="soc.js"></script>
+</body>
+</html>

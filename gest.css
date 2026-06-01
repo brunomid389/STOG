@@ -1,0 +1,405 @@
+/* --- Variáveis Globais e Reset --- */
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: #131a26;
+    --border-color: #222f47;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --accent-blue: #00f2fe;
+    --accent-orange: #f59e0b;
+    --node-glow: rgba(0, 242, 254, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace, system-ui;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    padding: 2rem;
+}
+
+/* --- Container Principal --- */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 1px solid var(--border-color);
+    background: rgba(19, 26, 38, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* --- Cabeçalho e Menu --- */
+.dashboard-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.title-area h1 {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+.title-area h1::before {
+    content: "// ";
+    color: var(--accent-blue);
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.tab-menu {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    background: rgba(0, 242, 254, 0.05);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+}
+
+/* --- Controle de Exibição das Abas --- */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* --- ABA 1: MAPA MENTAL (REDE NEURAL) --- */
+.filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+
+.filter-btn {
+    background: #1e293b;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: var(--accent-orange);
+    color: #000;
+    font-weight: bold;
+}
+
+.canvas-container {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    background: #090d16;
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.network-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.network-nodes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.8rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.node-icon {
+    font-size: 1.2rem;
+}
+
+.node-info strong {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+}
+
+.node-info span {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+/* Posicionamento Inicial do Core (Centro) */
+.node.core {
+    top: 45%;
+    left: 45%;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 15px var(--node-glow);
+}
+
+/* Efeitos Hover e Estado Opaco se filtrado */
+.node:hover {
+    border-color: var(--accent-blue);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+}
+
+.node.fade {
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* --- ABA 2: ÁLBUM DE AVENTURAS --- */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.photo-card {
+    position: relative;
+    height: 220px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg-card);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%) contrast(110%);
+    transition: all 0.5s ease;
+}
+
+.photo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 15, 25, 0.9);
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border: 1px solid var(--accent-blue);
+}
+
+.photo-card:hover .photo-overlay {
+    opacity: 1;
+}
+
+.photo-card:hover img {
+    transform: scale(1.1);
+}
+
+.overlay-content h3 {
+    font-size: 1.1rem;
+    color: var(--accent-blue);
+    margin-bottom: 0.5rem;
+}
+
+.overlay-content .meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin: 4px 0;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.7rem;
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--accent-orange);
+    padding: 2px 6px;
+    border: 1px solid var(--accent-orange);
+    border-radius: 4px;
+}
+
+/* --- ABA 3: INVENTÁRIO & DETALHES --- */
+.layout-split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.item-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.item-card:hover {
+    border-color: var(--text-secondary);
+    background: #1e293b;
+}
+
+.item-card.active-item {
+    border-color: var(--accent-blue);
+    background: rgba(0, 242, 254, 0.03);
+}
+
+.item-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-amount {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    color: var(--accent-orange);
+}
+
+.item-name {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+/* Painel Lateral */
+.item-details-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.panel-placeholder {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h2 {
+    font-size: 1.2rem;
+    color: var(--accent-blue);
+}
+
+.badge {
+    background: var(--accent-orange);
+    color: #000;
+    padding: 2px 8px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    border-radius: 4px;
+}
+
+.panel-divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 1rem 0;
+}
+
+#detailDesc {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    flex-grow: 1;
+}
+
+.action-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    padding: 0.6rem;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: var(--accent-blue);
+    color: #000;
+}
+
+/* Responsividade Básica */
+@media (max-width: 768px) {
+    .layout-split {
+        grid-template-columns: 1fr;
+    }
+    .tab-menu {
+        flex-direction: column;
+    }
+}

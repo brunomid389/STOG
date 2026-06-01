@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Investigação - Gestão e Conhecimento</title>
+    <link rel="stylesheet" href="gest.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="title-area">
+                <h1>SISTEMA DE GESTÃO E CONHECIMENTO</h1>
+                <p class="subtitle">Registros Culturais, Narrativos e de Campo</p>
+            </div>
+            
+            <nav class="tab-menu">
+                <button class="tab-btn active" data-tab="mapa">REDE NEURAL DA LORE</button>
+                <button class="tab-btn" data-tab="album">ALBUM DE AVENTURAS</button>
+                <button class="tab-btn" data-tab="inventario">FERRAMENTAS & HABILIDADES</button>
+            </nav>
+        </header>
+
+        <main class="dashboard-content">
+            
+            <section id="mapa" class="tab-content active">
+                <div class="filter-bar">
+                    <span>Filtrar Conexões:</span>
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="historia">História</button>
+                    <button class="filter-btn" data-filter="cultura">Cultura</button>
+                    <button class="filter-btn" data-filter="geomorfologia">Geomorfologia</button>
+                </div>
+                
+                <div class="canvas-container">
+                    <svg class="network-svg" id="networkLines"></svg>
+                    
+                    <div class="network-nodes" id="networkNodes">
+                        <div class="node core" id="node-core" data-cat="all">
+                            <div class="node-icon">👁</div>
+                            <div class="node-info"><strong>Anomalia Central</strong><span>Caso Principal</span></div>
+                        </div>
+                        <div class="node" id="node-1" data-cat="historia" style="top: 15%; left: 15%;">
+                            <div class="node-icon">📜</div>
+                            <div class="node-info"><strong>Missão 1</strong><span>Ruínas Antigas</span></div>
+                        </div>
+                        <div class="node" id="node-2" data-cat="historia" style="top: 20%; left: 75%;">
+                            <div class="node-icon">⏳</div>
+                            <div class="node-info"><strong>Lugar Histórico X</strong><span>Fundação da Vila</span></div>
+                        </div>
+                        <div class="node" id="node-3" data-cat="cultura" style="top: 70%; left: 20%;">
+                            <div class="node-icon">🎭</div>
+                            <div class="node-info"><strong>Folclore Local</strong><span>Ritual do Sol</span></div>
+                        </div>
+                        <div class="node" id="node-4" data-cat="geomorfologia" style="top: 75%; left: 65%;">
+                            <div class="node-icon">⛰️</div>
+                            <div class="node-info"><strong>Caverna Eco</strong><span>Formação Rochosa</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="album" class="tab-content">
+                <div class="photo-grid">
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Praia Nevada">
+                        <div class="photo-overlay">
+                            <div class="overlay-content">
+                                <h3>Costa dos Murmúrios</h3>
+                                <p class="meta">📍 45° 23' N, 12° 50' W</p>
+                                <p class="meta">📅 14 Março, 2026</p>
+                                <span class="tag">Tesouro: Concha de Âmbar</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=500&q=80" alt="Floresta Sombria">
+                        <div class="photo-overlay">
+                            <div class="overlay-content">
+                                <h3>Bosque das Sombras</h3>
+                                <p class="meta">📍 45° 25' N, 12° 52' W</p>
+                                <p class="meta">📅 18 Março, 2026</p>
+                                <span class="tag">Tesouro: Runas Antigas</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-card">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=500&q=80" alt="Montanha Nebulosa">
+                        <div class="photo-overlay">
+                            <div class="overlay-content">
+                                <h3>Pico de Vidro</h3>
+                                <p class="meta">📍 45° 30' N, 12° 40' W</p>
+                                <p class="meta">📅 22 Março, 2026</p>
+                                <span class="tag">Tesouro: Cristal de Quartzo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="inventario" class="tab-content layout-split">
+                <div class="inventory-grid">
+                    <div class="item-card active-item" data-title="Radar Quântico" data-desc="Detecta anomalias magnéticas e relíquias ocultas em um raio de 50 metros." data-count="x1">
+                        <div class="item-icon">📡</div>
+                        <div class="item-amount">x1</div>
+                        <div class="item-name">Radar Quântico</div>
+                    </div>
+                    
+                    <div class="item-card" data-title="Chave de Cripta" data-desc="Forjada em liga desconhecida. Capaz de abrir fechaduras mecânicas do século XIV." data-count="x3">
+                        <div class="item-icon">🔑</div>
+                        <div class="item-amount">x3</div>
+                        <div class="item-name">Chave de Cripta</div>
+                    </div>
+
+                    <div class="item-card" data-title="Tônico de Foco" data-desc="Consumível. Aumenta a percepção visual do investigador, revelando pistas ocultas por 5 minutos." data-count="x5">
+                        <div class="item-icon">🧪</div>
+                        <div class="item-amount">x5</div>
+                        <div class="item-name">Tônico de Foco</div>
+                    </div>
+                </div>
+
+                <aside class="item-details-panel" id="itemDetails">
+                    <div class="panel-placeholder">Selecione um item para examinar</div>
+                    <div class="panel-content" style="display: none;">
+                        <div class="panel-header">
+                            <h2 id="detailTitle">Nome do Item</h2>
+                            <span id="detailCount" class="badge">x0</span>
+                        </div>
+                        <hr class="panel-divider">
+                        <p id="detailDesc">Descrição do item selecionado.</p>
+                        <div class="panel-footer">
+                            <button class="action-btn">EQUIPAR UTILITÁRIO</button>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="gest.js"></script>
+</body>
+</html>

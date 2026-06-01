@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace & Parcerias | STOG Plataforma</title>
+    <link rel="stylesheet" href="store.css">
+</head>
+<body>
+
+    <div class="market-container">
+        <header class="market-header">
+            <div class="brand-info">
+                <h1>MARKETPLACE & PARCERIAS</h1>
+                <p class="tagline">Adquira vantagens digitais e resgate benefícios no mundo real</p>
+            </div>
+            
+            <div class="user-wallet" title="Seu saldo atual de moedas STOG">
+                <span class="wallet-icon">🪙</span>
+                <div class="wallet-amount">
+                    <span class="coin-value" id="userBalance">1,250</span>
+                    <span class="coin-label">Moedas STOG</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="market-nav">
+            <button class="nav-btn active" data-target="loja-stog">
+                <span class="btn-icon">🛍️</span> LOJA STOG
+            </button>
+            <button class="nav-btn" data-target="central-recompensas">
+                <span class="btn-icon">🎁</span> CENTRAL DE RECOMPENSAS
+            </button>
+        </nav>
+
+        <main class="market-content">
+            
+            <section id="loja-stog" class="market-section active">
+                
+                <div class="store-category">
+                    <h2 class="category-title">Pacotes de Moedas STOG</h2>
+                    <div class="products-grid">
+                        
+                        <div class="product-card promotion" data-id="coin-pack-1">
+                            <span class="badge badge-promo">POPULAR</span>
+                            <div class="product-media">🪙</div>
+                            <h3 class="product-name">Bolsa de Moedas (500)</h3>
+                            <p class="product-price">R$ 19,90</p>
+                            <button class="btn-buy cta-neon" onclick="processPurchase('coin-pack-1', 'Bolsa de Moedas', 19.90, 'real')">COMPRAR</button>
+                        </div>
+
+                        <div class="product-card" data-id="coin-pack-2">
+                            <span class="badge badge-exclusive">MELHOR VALOR</span>
+                            <div class="product-media">💰</div>
+                            <h3 class="product-name">Baú de Moedas (1.500)</h3>
+                            <p class="product-price">R$ 49,90</p>
+                            <button class="btn-buy cta-neon" onclick="processPurchase('coin-pack-2', 'Baú de Moedas', 49.90, 'real')">COMPRAR</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="store-category">
+                    <h2 class="category-title">Skins Exclusivas e Avatar</h2>
+                    <div class="products-grid">
+                        
+                        <div class="product-card" data-id="skin-neon-explorer">
+                            <div class="product-image-placeholder explorer-bg">🧭</div>
+                            <h3 class="product-name">Traje Explorador Neon</h3>
+                            <p class="product-price coin-price">350 🪙</p>
+                            <button class="btn-buy" onclick="processPurchase('skin-neon-explorer', 'Traje Explorador Neon', 350, 'virtual')">ADQUIRIR</button>
+                        </div>
+
+                        <div class="product-card" data-id="skin-cyber-hacker">
+                            <span class="badge badge-exclusive">ED. LIMITADA</span>
+                            <div class="product-image-placeholder hacker-bg">🦾</div>
+                            <h3 class="product-name">Cyber-Clandestino v1.0</h3>
+                            <p class="product-price coin-price">750 🪙</p>
+                            <button class="btn-buy" onclick="processPurchase('skin-cyber-hacker', 'Cyber-Clandestino v1.0', 750, 'virtual')">ADQUIRIR</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="store-category">
+                    <h2 class="category-title">Consumíveis e Ferramentas</h2>
+                    <div class="products-grid grid-three">
+                        
+                        <div class="product-card compact" data-id="item-radar">
+                            <div class="product-media-small">📡</div>
+                            <h3 class="product-name">Radar de Pulso</h3>
+                            <p class="product-price coin-price">50 🪙</p>
+                            <button class="btn-buy" onclick="processPurchase('item-radar', 'Radar de Pulso', 50, 'virtual')">COMPRAR</button>
+                        </div>
+
+                        <div class="product-card compact" data-id="item-key">
+                            <div class="product-media-small">🔑</div>
+                            <h3 class="product-name">Chave Mestra</h3>
+                            <p class="product-price coin-price">80 🪙</p>
+                            <button class="btn-buy" onclick="processPurchase('item-key', 'Chave Mestra', 80, 'virtual')">COMPRAR</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="central-recompensas" class="market-section">
+                
+                <div class="activation-box">
+                    <div class="activation-info">
+                        <h3>Possui uma Chave de Liberação?</h3>
+                        <p>Insira o código recebido por SMS ou E-mail para destravar prêmios instantâneos.</p>
+                    </div>
+                    <div class="activation-form">
+                        <input type="text" id="activationCode" placeholder="EX: STOG-XXXX-2026" autocomplete="off">
+                        <button id="btnValidate" onclick="validateKey()">VALIDAR CHAVE</button>
+                    </div>
+                    <div id="validationFeedback" class="feedback-msg"></div>
+                </div>
+
+                <h2 class="category-title">Benefícios de Parceiros Locais</h2>
+                <div class="rewards-feed">
+                    
+                    <div class="reward-card" data-cost="400">
+                        <div class="reward-header">
+                            <div class="partner-logo">🏨</div>
+                            <div class="partner-details">
+                                <h3 class="partner-name">Grand Horizon Hotel</h3>
+                                <span class="partner-tag">Hospedagem & Lazer</span>
+                            </div>
+                        </div>
+                        <p class="reward-description">20% de desconto em qualquer diária de fim de semana + café da manhã incluso.</p>
+                        <div class="reward-footer">
+                            <span class="cost-tag">Custo: 400 🪙</span>
+                            <button class="btn-redeem" onclick="redeemReward(this, 'Grand Horizon Hotel', 400)">RESGATAR RECOMPENSA</button>
+                        </div>
+                    </div>
+
+                    <div class="reward-card" data-cost="250">
+                        <div class="reward-header">
+                            <div class="partner-logo">🧗</div>
+                            <div class="partner-details">
+                                <h3 class="partner-name">Eko-Aventura Hub</h3>
+                                <span class="partner-tag">Ecoturismo</span>
+                            </div>
+                        </div>
+                        <p class="reward-description">Voucher de R$50 de desconto para trilhas guiadas e atividades de rapel.</p>
+                        <div class="reward-footer">
+                            <span class="cost-tag">Custo: 250 🪙</span>
+                            <button class="btn-redeem" onclick="redeemReward(this, 'Eko-Aventura Hub', 250)">RESGATAR RECOMPENSA</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="toastNotification" class="toast"></div>
+
+    <script src="store.js"></script>
+</body>
+</html>
